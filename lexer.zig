@@ -129,6 +129,14 @@ test "lexer finds keywords and identifiers" {
     try std.testing.expectEqualDeep(Token.slash, try lexer.get_token());
 }
 
+test "lexer rgba are keywords" {
+    var lexer = try Lexer.init("r g b a");
+    try std.testing.expectEqualDeep(Token.r_, try lexer.get_token());
+    try std.testing.expectEqualDeep(Token.g_, try lexer.get_token());
+    try std.testing.expectEqualDeep(Token.b_, try lexer.get_token());
+    try std.testing.expectEqualDeep(Token.a_, try lexer.get_token());
+}
+
 test "lexer recognizes numbers" {
     var lexer = try Lexer.init("+-123 9.8654*/");
     try std.testing.expectEqualDeep(Token.plus, try lexer.get_token());

@@ -9,6 +9,10 @@ pub const Token = union(enum) {
     else_,
     while_,
     then_,
+    r_,
+    g_,
+    b_,
+    a_,
     // Operators
     eq,
     plus,
@@ -27,6 +31,10 @@ pub const Token = union(enum) {
         .{ "else", .else_ },
         .{ "while", .while_ },
         .{ "then", .then_ },
+        .{ "r", .r_ },
+        .{ "g", .g_ },
+        .{ "b", .b_ },
+        .{ "a", .a_ },
     });
 
     pub fn keyword(text: []const u8) ?Token {
