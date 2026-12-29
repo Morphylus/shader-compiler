@@ -1,0 +1,35 @@
+const std = @import("std");
+
+pub const Token = union(enum) {
+    newline,
+    number: []const u8,
+    ident: []const u8,
+    // Keywords
+    if_,
+    else_,
+    while_,
+    then_,
+    // Operators
+    eq,
+    plus,
+    minus,
+    asterisk,
+    slash,
+    eqeq,
+    neq,
+    lt,
+    lteq,
+    gt,
+    gteq,
+
+    const keywords = std.StaticStringMap(Token).initComptime(.{
+        .{ "if", .if_ },
+        .{ "else", .else_ },
+        .{ "while", .while_ },
+        .{ "then", .then_ },
+    });
+
+    pub fn keyword(text: []const u8) ?Token {
+        return keywords.get(text);
+    }
+};
