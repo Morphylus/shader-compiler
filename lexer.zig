@@ -4,7 +4,7 @@ const Allocator = std.mem.Allocator;
 
 const LexerError = error{ InputTooShort, UnkownToken };
 
-const Lexer = struct {
+pub const Lexer = struct {
     source: []const u8,
     curr_char: ?u8,
     curr_pos: usize,
